@@ -25,26 +25,50 @@ The purpose of this project is to create a clone of the Momentum app with the fo
 • A quote and image on each load
 
 # Built with:
-• [Create React App](https://github.com/facebook/create-react-app)
+• [React 19](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
 
-Node.js is needed to run the Momentum Clone app.
+• [Vite](https://vite.dev/) for the dev server and builds
+
+• [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) for tests
+
+Node.js 20.19+ is needed to run the Momentum Clone app.
 
 ## Installing
-Clone the project  
+Clone the project
 
-create an .env file at your root folder and enter the follow API keys accordingly:  
-REACT_APP_RAPID_KEY=YOUR API KEY HERE  
-REACT_APP_PEXELS_KEY=YOUR API KEY HERE  
-REACT_APP_OPENWEATHER_KEY=YOUR API KEY HERE  
-  
-Use 'npm install' to install necessary dependancies  
-  
-Use 'npm start' to start the server  
+The API keys are held by a small Cloudflare Worker in `worker/`, so they never reach the browser.
+
+### Run locally
+1. `npm install`
+2. Copy `worker/.dev.vars.example` to `worker/.dev.vars` and fill in your keys
+3. Copy `.env.example` to `.env`
+4. Run `npm run worker:dev` in one terminal and `npm run dev` in another
+
+The app still works without the Worker: it shows a placeholder background and no quote or weather.
+
+### Deploy
+1. `npx wrangler login`
+2. `npm run worker:deploy`, then note the URL it prints
+3. Add each key: `npx wrangler secret put PEXELS_KEY -c worker/wrangler.jsonc` (repeat for `RAPID_KEY` and `OPENWEATHER_KEY`)
+4. Set `VITE_API_BASE` in `.env` to the Worker URL
+5. `npm run deploy`
+
+The Worker only answers the sites in `ALLOWED_ORIGINS` (`worker/wrangler.jsonc`) and limits each IP to 30 requests a minute. A script can fake the origin, so keep usage limits on your keys.
+
+## Scripts
+| Command | What it does |
+| --- | --- |
+| `npm install` | Install dependencies |
+| `npm run dev` | Start the dev server |
+| `npm test` | Run the tests in watch mode |
+| `npm run lint` | Lint with ESLint |
+| `npm run build` | Type-check and build to `dist/` |
+| `npm run deploy` | Build and publish `dist/` to GitHub Pages |
 
 # API used:
-RapidAPI-[Pexels](https://rapidapi.com/community/api/open-weather-map)  
-RapidAPI-[Quotes](https://rapidapi.com/martin.svoboda/api/quotes15)  
-RapidAPI-[OpenWeather](https://rapidapi.com/pexels-pexels-default/api/Pexels)  
+[Pexels](https://www.pexels.com/api/)
+RapidAPI-[Quotes](https://rapidapi.com/martin.svoboda/api/quotes15)
+[OpenWeather](https://openweathermap.org/current)
 
 # Screenshots
 

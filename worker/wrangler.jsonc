@@ -1,0 +1,11 @@
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "momentum-clone-proxy",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "vars": {
+    "ALLOWED_ORIGINS": "https://lekjingkai.github.io,http://localhost:5173,http://localhost:4173"
+  },
+  // 30 requests per minute for each visitor IP
+  "ratelimits": [{ "name": "LIMITER", "namespace_id": "1001", "simple": { "limit": 30, "period": 60 } }]
+}
